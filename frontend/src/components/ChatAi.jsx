@@ -28,11 +28,8 @@ function ChatAi({problem}) {
         try {
             
             const response = await axiosClient.post("/ai/chat", {
-                messages: history,
-                title:problem.title,
-                description:problem.description,
-                testCases: problem.visibleTestCases,
-                startCode:problem.startCode
+                problemId: problem._id,
+                messages: history
             });
 
            
