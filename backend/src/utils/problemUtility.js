@@ -279,6 +279,12 @@ const executeSingleTestCase = async ({ code, language, stdin, expected_output })
     error.statusCode = 429;
     throw error;
   }
+  if (data.error || (typeof data.statusCode === 'number' && data.statusCode >= 400)) {
+    const status = typeof data.statusCode === 'number' && data.statusCode >= 400 ? data.statusCode : 502;
+    const error = new Error(`JDoodle API error (HTTP ${status}): ${data.error || JSON.stringify(data)}`);
+    error.statusCode = status;
+    throw error;
+  }
 
   const rawOutput = data.output !== undefined && data.output !== null ? String(data.output) : '';
   const cpuTime = data.cpuTime !== undefined ? String(data.cpuTime) : '0';
