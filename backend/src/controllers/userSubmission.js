@@ -3,6 +3,14 @@ const Submission = require("../models/submission");
 const User = require("../models/user");
 const { getLanguageConfig, executeTestCases } = require("../utils/problemUtility");
 
+const normalizeLanguage = (lang) => {
+    if (typeof lang !== 'string') return '';
+    const l = lang.trim().toLowerCase();
+    if (l === 'cpp') return 'c++';
+    if (l === 'nodejs') return 'javascript';
+    return l;
+};
+
 const submitCode = async (req, res) => {
     try {
         const userId = req.result._id;
@@ -14,9 +22,7 @@ const submitCode = async (req, res) => {
             return res.status(400).send("Some field missing");
         }
 
-        if (language === 'cpp') {
-            language = 'c++';
-        }
+        language = normalizeLanguage(language);
 
         const langConfig = getLanguageConfig(language);
         if (!langConfig) {
@@ -130,9 +136,7 @@ const runCode = async (req, res) => {
             return res.status(404).send("Problem not found");
         }
 
-        if (language === 'cpp') {
-            language = 'c++';
-        }
+        language = normalizeLanguage(language);
 
         const langConfig = getLanguageConfig(language);
         if (!langConfig) {
